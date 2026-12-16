@@ -29,8 +29,8 @@ cd Proj-Part2-BaekSeungwoo
 docker run -d --name test-v1 -p 8081:8080 -e APP_VERSION=v1 -e APP_COLOR=blue \
     -e MYSQL_DATABASE_URL=host.docker.internal \
     -e MYSQL_DATABASE_PORT=3306 \
-    -e MYSQL_SCHEMA={} \
-    -e MYSQL_USER={} \
-    -e MYSQL_PASSWORD={} \
+    -e MYSQL_SCHEMA=test \
+    -e MYSQL_USER=test \
+    -e MYSQL_PASSWORD=YTEzMjQ1Njg3 \
     my-app:v1
 ```
