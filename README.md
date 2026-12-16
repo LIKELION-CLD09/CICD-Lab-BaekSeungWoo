@@ -34,3 +34,11 @@ docker run -d --name test-v1 -p 8081:8080 -e APP_VERSION=v1 -e APP_COLOR=blue \
     -e MYSQL_PASSWORD=YTEzMjQ1Njg3 \
     my-app:v1
 ```
+
+# minikube 실행방법
+- `deploy/k8s/deployment-v1.yaml` 의 환경변수에 적절한 값 입력 후 아래 명령어 실행
+```
+kubectl apply -f deploy/k8s/deployment-v1.yaml
+kubectl apply -f deploy/k8s/service-v1.yaml
+kubectl apply -f deploy/k8s/ingress.yaml
+```

@@ -27,23 +27,35 @@ spec:
           env:
             - name: APP_VERSION
               value: "v1"
-            - name: SPRING_DATASOURCE_URL
-              value: "jdbc:mysql://host.minikube.internal:3306/test?serverTimezone=Asia/Seoul&characterEncoding=UTF-8&allowPublicKeyRetrieval=true&useSSL=false"
-            - name: SPRING_DATASOURCE_USERNAME
-              value: "test"
-            - name: SPRING_DATASOURCE_PASSWORD
-              value: "YTEzMjQ1Njg3"
+            - name: MYSQL_DATABASE_URL
+              value: ""
+            - name: MYSQL_DATABASE_PORT
+              value: ""
+            - name: MYSQL_SCHEMA
+              value: ""
+            - name: MYSQL_USER
+              value: ""
+            - name: MYSQL_PASSWORD
+              value: ""
             - name: TZ
               value: "Asia/Seoul"
+          # Spring 기동이 느려(로컬 minikube 기준 80초 이상) liveness가 기동 중에 컨테이너를 죽이던 문제 방지.
+          # startupProbe가 성공할 때까지 liveness/readiness는 실행되지 않는다. (최대 30s + 5s*60 = 330s 허용)
+          startupProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 5
+            failureThreshold: 60
           readinessProbe:
             httpGet:
               path: /actuator/health
               port: 8080
-            initialDelaySeconds: 10
             periodSeconds: 5
           livenessProbe:
             httpGet:
               path: /actuator/health
               port: 8080
-            initialDelaySeconds: 20
             periodSeconds: 10
+            timeoutSeconds: 3
