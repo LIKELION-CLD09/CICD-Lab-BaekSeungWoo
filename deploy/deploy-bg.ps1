@@ -54,11 +54,6 @@ docker run -d `
     -p "${IdlePort}:8080" `
     -e "APP_COLOR=$IdleSlot" `
     -e "APP_VERSION=$ImageTag" `
-    -e "MYSQL_DATABASE_URL=host.docker.internal" `
-    -e "MYSQL_DATABASE_PORT=3306" `
-    -e "MYSQL_SCHEMA=test" `
-    -e "MYSQL_USER=$dbUser" `
-    -e "MYSQL_PASSWORD=YTEzMjQ1Njg3" `
     $FullImage | Out-Null
 
 if ($LASTEXITCODE -ne 0) {

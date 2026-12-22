@@ -20,17 +20,6 @@ spec:
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
-          env:
-            - name: MYSQL_DATABASE_URL
-              value: ""
-            - name: MYSQL_DATABASE_PORT
-              value: ""          # 숫자도 반드시 따옴표로 감싸야 함
-            - name: MYSQL_SCHEMA
-              value: ""
-            - name: MYSQL_USER
-              value: ""
-            - name: MYSQL_PASSWORD
-              value: ""
           readinessProbe:
             httpGet:
               path: /actuator/health
