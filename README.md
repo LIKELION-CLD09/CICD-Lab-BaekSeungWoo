@@ -18,3 +18,10 @@ DevOps-Lab-BaekSeungWoo/
 2. 기존 Spring Boot 프로젝트(`Proj-Part2-BaekSeungWoo`)의 소스 코드를 `.git` 폴더를 제외하고 `app/` 폴더 안에 복사합니다.
 3. Nginx 설정, Docker Compose, 배포 스크립트, Kubernetes 매니페스트는 `deploy/` 폴더에서 관리합니다.
 4. 저장소의 Issues 탭에 등록된 1주차 일일 실습 체크리스트를 진행하며 완료 항목을 체크하고 이슈를 마감합니다.
+
+*forked from https://github.com/LIKELION-CLD09/DevOps-Lab-BaekSeungWoo.git*
+```bash
+git remote add fork https://github.com/LIKELION-CLD09/DevOps-Lab-BaekSeungWoo.git
+git pull fork main
+git push origin main
+```
